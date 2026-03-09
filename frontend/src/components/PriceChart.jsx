@@ -4,6 +4,9 @@ import { SWAP_CONTRACT_ADDRESS, SWAP_ABI } from "../config";
 
 const RPC_URL = "https://gcp-2.seismictest.net/rpc";
 
+// Seismic may return block.timestamp in ms — normalize to seconds
+const toSec = (t) => (t > 9_999_999_999 ? Math.floor(t / 1000) : t);
+
 export default function PriceChart() {
   const chartContainerRef = useRef(null);
   const chartRef = useRef(null);
@@ -36,7 +39,7 @@ export default function PriceChart() {
 
       for (const event of allEvents) {
         const block = await event.getBlock();
-        const timestamp = block.timestamp;
+        const timestamp = toSec(block.timestamp);
 
         let price;
         if (event.fragment.name === "SwapETHForROCKY") {
@@ -83,6 +86,7 @@ export default function PriceChart() {
       let ts = now;
       while (seen.has(ts)) ts++;
       points.push({ time: ts, value: currentPriceNum });
+      points.sort((a, b) => a.time - b.time);
       setPriceData(points);
     } catch (e) {
       console.error("Failed to fetch price history:", e);
