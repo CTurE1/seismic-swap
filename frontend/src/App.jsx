@@ -69,23 +69,23 @@ export default function App() {
               <div className="flex items-center justify-between">
                 <span className="text-xs text-zinc-500">ROCKY Token</span>
                 <a
-                  href="https://seismic-testnet.socialscan.io/address/0xAadB8deD83A8D8FF49f320F655Ce21DE73969a11"
+                  href="https://seismic-testnet.socialscan.io/address/0x0E6dd50c52c8bf21BeC7D9Ccb518d13E2ABF4251"
                   target="_blank"
                   rel="noreferrer"
                   className="text-xs text-[#CE9BAE] hover:text-[#E8C4D0] transition font-mono"
                 >
-                  0xAadB...9a11
+                  0x0E6d...4251
                 </a>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-zinc-500">SeismicSwap</span>
                 <a
-                  href="https://seismic-testnet.socialscan.io/address/0x62CA7563c47f73615e15531198868A68677ae9e5"
+                  href="https://seismic-testnet.socialscan.io/address/0xA064c19D32Cea79cA96c0D8d831fa3D988Be7641"
                   target="_blank"
                   rel="noreferrer"
                   className="text-xs text-[#CE9BAE] hover:text-[#E8C4D0] transition font-mono"
                 >
-                  0x62CA...e9e5
+                  0xA064...7641
                 </a>
               </div>
             </div>

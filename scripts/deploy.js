@@ -21,10 +21,10 @@ async function main() {
   const swapAddress = await swap.getAddress();
   console.log("SeismicSwap deployed to:", swapAddress);
 
-  // 3. Add initial liquidity: 0.3 ETH + 300,000 ROCKY (rate: 1 ETH = 1,000,000 ROCKY)
+  // 3. Add initial liquidity: 0.1 ETH + 100,000 ROCKY (rate: 1 ETH = 1,000,000 ROCKY)
   console.log("\n--- Adding initial liquidity ---");
-  const rockyLiquidity = hre.ethers.parseEther("300000"); // 300k ROCKY
-  const ethLiquidity = hre.ethers.parseEther("0.3");      // 0.3 ETH
+  const rockyLiquidity = hre.ethers.parseEther("100000"); // 100k ROCKY
+  const ethLiquidity = hre.ethers.parseEther("0.1");      // 0.1 ETH
 
   // Approve ROCKY for swap contract
   const approveTx = await rocky.approve(swapAddress, rockyLiquidity);
@@ -34,7 +34,7 @@ async function main() {
   // Add liquidity
   const liqTx = await swap.addLiquidity(rockyLiquidity, { value: ethLiquidity });
   await liqTx.wait();
-  console.log("Added liquidity: 0.3 ETH + 300,000 ROCKY");
+  console.log("Added liquidity: 0.1 ETH + 100,000 ROCKY");
 
   // Summary
   console.log("\n========================================");
