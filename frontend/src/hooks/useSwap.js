@@ -90,7 +90,7 @@ export function useSwap(provider, signer, account) {
       setLoading(true);
       try {
         const swap = new Contract(SWAP_CONTRACT_ADDRESS, SWAP_ABI, signer);
-        const tx = await swap.swapETHForROCKY({ value: parseEther(ethAmount) });
+        const tx = await swap.swapETHForROCKY({ value: parseEther(ethAmount), gasLimit: 300_000n });
         await tx.wait();
         await fetchData();
       } finally {
@@ -115,11 +115,11 @@ export function useSwap(provider, signer, account) {
           SWAP_CONTRACT_ADDRESS
         );
         if (allowance < amount) {
-          const approveTx = await rocky.approve(SWAP_CONTRACT_ADDRESS, amount);
+          const approveTx = await rocky.approve(SWAP_CONTRACT_ADDRESS, amount, { gasLimit: 100_000n });
           await approveTx.wait();
         }
 
-        const tx = await swap.swapROCKYForETH(amount);
+        const tx = await swap.swapROCKYForETH(amount, { gasLimit: 300_000n });
         await tx.wait();
         await fetchData();
       } finally {
@@ -134,7 +134,7 @@ export function useSwap(provider, signer, account) {
     setLoading(true);
     try {
       const rocky = new Contract(ROCKY_TOKEN_ADDRESS, ROCKY_TOKEN_ABI, signer);
-      const tx = await rocky.faucet();
+      const tx = await rocky.faucet({ gasLimit: 100_000n });
       await tx.wait();
       await fetchData();
     } finally {

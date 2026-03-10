@@ -67,7 +67,8 @@ export default function SwapCard({
       setOutputAmount("");
     } catch (e) {
       console.error("Swap failed:", e);
-      alert("Swap failed: " + (e.reason || e.message));
+      const msg = e.reason || e.shortMessage || e.message || "Unknown error";
+      alert("Swap failed: " + msg);
     }
   };
 
